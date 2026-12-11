@@ -11,3 +11,21 @@ datasource db {
 }
 
 // Add your models below, then run: npm run db:migrate -- --name <change_name>
+
+// Existing table in the database (mapped, not created by Prisma).
+model employees {
+  emp_id     Int      @id
+  name       String?  @db.VarChar(50)
+  department String?  @db.VarChar(50)
+  salary     Decimal? @db.Decimal(10, 2)
+  manager_id Int?
+}
+
+// Existing table in the database (mapped, not created by Prisma).
+model customers {
+  customer_id Int       @id
+  name        String?   @db.VarChar(50)
+  email       String?   @db.VarChar(100)
+  city        String?   @db.VarChar(50)
+  signup_date DateTime? @db.Date
+}

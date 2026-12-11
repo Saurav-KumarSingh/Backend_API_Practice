@@ -6,7 +6,7 @@ A minimal REST API starter built with:
 - **Express 5**: web framework
 - **Prisma 7**: ORM for MySQL (queries and migrations)
 
-No build step: you run the `.js` files directly. It ships with one route, a health check.
+No build step: you run the `.js` files directly. It ships with a health check and `employees` and `customers` APIs.
 
 ## Project structure
 
@@ -25,7 +25,8 @@ node-prisma-mysql-api/
 │   ├── utils/               # Shared helpers
 │   ├── app.js               # Express app: middleware, health route, error handling
 │   └── server.js            # Starts the server
-├── prisma.config.js         # Prisma CLI settings
+├── prisma.config.js         # Prisma CLI settings (builds the DB URL from .env)
+├── .env.example             # Template for .env (in Git)
 ├── .env                     # Your settings (not in Git)
 └── package.json
 ```
@@ -55,10 +56,14 @@ This also runs `prisma generate`, which creates the database client in `src/gene
 
 ### 3. Configure
 
-Create a `.env` file in the project root and set `DATABASE_URL` to your MySQL user, password and database:
+Copy `.env.example` to `.env` in the project root and fill in your MySQL details:
 
 ```
-DATABASE_URL="mysql://root:your_password@localhost:3306/app_db"
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=app_db
 
 # Optional (defaults shown)
 PORT=3000
@@ -66,7 +71,7 @@ NODE_ENV=development
 CORS_ORIGIN=*
 ```
 
-If your password contains special characters (`@`, `#`, `/`, `:`), URL-encode them; for example, `@` becomes `%40`.
+Write the password as it is; no URL-encoding is needed. If it contains `#` or spaces, wrap it in double quotes.
 
 ### 4. Run
 
@@ -79,6 +84,15 @@ Then open `http://localhost:3000/api/v1/health`:
 ```json
 { "status": "ok", "database": "up", "time": "2026-12-11T07:35:42.096Z" }
 ```
+
+## Endpoints
+
+| Method | URL | What it does |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | Checks that the API and database are up |
+| `GET` | `/api/v1/employees` | Lists all employees |
+| `GET` | `/api/v1/employees/:id` | Gets one employee by `emp_id` |
+| `GET` | `/api/v1/customers` | Lists all customers |
 
 ## Adding database tables
 
@@ -113,10 +127,9 @@ Then open `http://localhost:3000/api/v1/health`:
 
 | Problem | Fix |
 | --- | --- |
-| `DATABASE_URL is missing` on start | Create `.env` in the project root and set `DATABASE_URL` |
+| `Missing in .env: DB_HOST, ...` on start | Create `.env` in the project root (copy `.env.example`) and fill in the listed values |
 | `Cannot find package 'cors'` (or another package) | Run `npm install` |
 | `Cannot find module '../generated/prisma/client.ts'` | Run `npm run db:generate` |
 | `Unknown file extension ".ts"` | Your Node.js is older than 22.18; install the current LTS version |
-| `Access denied for user` | Wrong username or password in `DATABASE_URL` |
+| `Access denied for user` | Wrong `DB_USER` or `DB_PASSWORD` in `.env` |
 | `Unknown database 'app_db'` | Create it: `CREATE DATABASE app_db;` |
-# Backend_API_Practice

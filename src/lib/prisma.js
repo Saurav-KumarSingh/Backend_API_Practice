@@ -6,14 +6,13 @@ import { env } from "../config/env.js";
 
 // Prisma 7 talks to MySQL through a driver adapter.
 // The MariaDB adapter works with both MySQL and MariaDB servers.
-const url = new URL(env.DATABASE_URL);
-
+// Connection details come straight from .env (DB_HOST, DB_PORT, ...).
 const adapter = new PrismaMariaDb({
-  host: url.hostname,
-  port: Number(url.port || 3306),
-  user: decodeURIComponent(url.username),
-  password: decodeURIComponent(url.password),
-  database: url.pathname.slice(1),
+  host: env.DB_HOST,
+  port: env.DB_PORT,
+  user: env.DB_USER,
+  password: env.DB_PASSWORD,
+  database: env.DB_NAME,
   connectionLimit: 10,
   // MySQL 8's default login method needs this when the connection isn't using SSL.
   // In production, prefer SSL (add `ssl: true` or your provider's CA certificate).

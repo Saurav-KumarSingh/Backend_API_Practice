@@ -3,6 +3,8 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 import { prisma } from "./lib/prisma.js";
+import { customerRouter } from "./routes/customerRoutes.js";
+import { employeeRouter } from "./routes/employeeRoutes.js";
 
 // The Express app is built here and started in server.js.
 export const app = express();
@@ -16,6 +18,9 @@ app.get("/api/v1/health", async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
   res.json({ status: "ok", database: "up", time: new Date().toISOString() });
 });
+
+app.use("/api/v1/employees", employeeRouter);
+app.use("/api/v1/customers", customerRouter);
 
 // Any other URL: 404.
 app.use((req, res) => {

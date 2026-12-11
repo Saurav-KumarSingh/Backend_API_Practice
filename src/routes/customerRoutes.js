@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { listCustomers } from "../controllers/customerController.js";
+import { listCustomers,getCustomerById } from "../controllers/customerController.js";
 export const customerRouter = Router();
 
 customerRouter.get("/", listCustomers);
+customerRouter.get("/:id", getCustomerById);

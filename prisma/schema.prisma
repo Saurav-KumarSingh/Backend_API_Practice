@@ -1,0 +1,13 @@
+// Prisma schema: your database tables, written as models.
+// Docs: https://www.prisma.io/docs/orm/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// Add your models below, then run: npm run db:migrate -- --name <change_name>

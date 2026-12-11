@@ -1,0 +1,31 @@
+{
+  "name": "node-prisma-mysql-api",
+  "version": "1.0.0",
+  "description": "REST API template: Node.js, Express 5, Prisma 7, MySQL (JavaScript)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  }
+}

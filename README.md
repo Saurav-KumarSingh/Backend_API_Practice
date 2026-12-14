@@ -6,7 +6,7 @@ A minimal REST API starter built with:
 - **Express 5**: web framework
 - **Prisma 7**: ORM for MySQL (queries and migrations)
 
-No build step: you run the `.js` files directly. It ships with a health check and `employees` and `customers` APIs.
+No build step: you run the `.js` files directly. It ships with a health check and APIs for employees, customers, products and orders.
 
 ## Project structure
 
@@ -93,6 +93,11 @@ Then open `http://localhost:3000/api/v1/health`:
 | `GET` | `/api/v1/employees` | Lists all employees |
 | `GET` | `/api/v1/employees/:id` | Gets one employee by `emp_id` |
 | `GET` | `/api/v1/customers` | Lists all customers |
+| `GET` | `/api/v1/customers/:id` | Gets one customer by `customer_id` |
+| `GET` | `/api/v1/products` | Lists all products |
+| `GET` | `/api/v1/products/:id` | Gets one product by `product_id` |
+| `GET` | `/api/v1/orders` | Lists all orders |
+| `GET` | `/api/v1/orders/:id` | Gets one order by `order_id` |
 
 ## Adding database tables
 

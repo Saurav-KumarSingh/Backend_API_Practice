@@ -7,6 +7,8 @@ import { customerRouter } from "./routes/customerRoutes.js";
 import { employeeRouter } from "./routes/employeeRoutes.js";
 import { orderRouter } from "./routes/orderRoutes.js";
 import { productRouter } from "./routes/productRoutes.js";
+import { apiKeyRouter } from "./routes/apiKeyRoutes.js";
+import { apiKeyAuth } from "./middlewares/apiKeyAuth.js";
 
 // The Express app is built here and started in server.js.
 export const app = express();
@@ -21,6 +23,11 @@ app.get("/api/v1/health", async (_req, res) => {
   res.json({ status: "ok", database: "up", time: new Date().toISOString() });
 });
 
+// Create / view API keys. Must stay ABOVE apiKeyAuth.
+app.use("/api/v1/api-keys", apiKeyRouter);
+
+// Every /api route below this line needs a valid API key.
+app.use("/api", apiKeyAuth);
 app.use("/api/v1/employees", employeeRouter);
 app.use("/api/v1/customers", customerRouter);
 app.use("/api/v1/products", productRouter);

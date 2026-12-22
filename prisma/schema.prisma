@@ -15,12 +15,24 @@ model employees {
   manager_id Int?
 }
 
+model api_keys {
+  id          Int       @id @default(autoincrement())
+  customer_id Int       @unique                      // foreign key; @unique = 1 key per customer
+  key_hash      String    @unique @db.VarChar(64)   // for fast checking on each request
+  key_encrypted String    @db.VarChar(255)          // for showing the key again
+  is_active   Boolean   @default(true)
+  created_at  DateTime  @default(now())
+
+  customer    customers @relation(fields: [customer_id], references: [customer_id], onDelete: Cascade)
+}
+
 model customers {
   customer_id Int       @id
   name        String?   @db.VarChar(50)
   email       String?   @db.VarChar(100)
   city        String?   @db.VarChar(50)
   signup_date DateTime? @db.Date
+  api_key     api_keys?                              // one customer → one key
 }
 
 model order_items {
